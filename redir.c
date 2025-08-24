@@ -798,11 +798,19 @@ static int target_connect(int client, struct sockaddr_in *target)
 		return -1;
 	}
 
-	syslog(LOG_INFO, "Connecting %s:%d to %s:%d  (from %s:%d)", 
-		local_addr, local_port,
-		inet_ntoa(target->sin_addr), ntohs(target->sin_port),
-		inet_ntoa(peer.sin_addr), ntohs(peer.sin_port)
-		);
+	{
+		char target_ip[INET_ADDRSTRLEN];
+		char peer_ip[INET_ADDRSTRLEN];
+		
+		strcpy(target_ip, inet_ntoa(target->sin_addr));
+		strcpy(peer_ip, inet_ntoa(peer.sin_addr));
+		
+		syslog(LOG_INFO, "Connecting %s:%d to %s:%d  (from %s:%d)", 
+			local_addr, local_port,
+			target_ip, ntohs(target->sin_port),
+			peer_ip, ntohs(peer.sin_port)
+			);
+	}
 
 	return sd;
 }
