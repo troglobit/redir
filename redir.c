@@ -744,9 +744,13 @@ static int target_connect(int client, struct sockaddr_in *target)
 		return -1;
 #endif /* USE_TCP_WRAPPERS */
 
-	if (!getpeername(client, (struct sockaddr *)&peer, &peerlen)) {
+	if (getpeername(client, (struct sockaddr *)&peer, &peerlen) == 0) {
 		syslog(LOG_DEBUG, "peer IP is %s", inet_ntoa(peer.sin_addr));
 		syslog(LOG_DEBUG, "peer socket is %d", ntohs(peer.sin_port));
+	} else {
+		syslog(LOG_ERR, "Failed to get peer information: %s", strerror(errno));
+		close(client);
+		return -1;
 	}
 
 	syslog(LOG_DEBUG, "target IP address is %s", inet_ntoa(target->sin_addr));
