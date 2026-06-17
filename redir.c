@@ -608,7 +608,7 @@ static void copyloop(int insock, int outsock, int tmo)
 	else
 		max_fd = outsock;
 
-	buf = malloc(bufsize);
+	buf = malloc(bufsize + 1);
 	if (!buf) {
 		ERR("Failed allocating session buffer: %s", strerror(errno));
 		goto no_mem;
